@@ -3,13 +3,18 @@ import { Link, useNavigate } from "react-router-dom";
 
 import InputField from "../../components/InputField";
 import { registerUser } from "../../services/authService";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 
 const Register = () => {
     const navigate = useNavigate();
     const { login } = useAuth();
 
-    const [formData, setFormData] = useState({ name: "", email: "", password: "",});
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        password: "",
+        phone: "",
+    });
 
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);

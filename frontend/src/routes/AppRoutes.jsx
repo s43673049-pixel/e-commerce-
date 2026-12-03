@@ -1,11 +1,13 @@
-import { Routes, Route } from "react-router-dom";
-import Login from "../pages/auth/login";
+import { Link, Routes, Route } from "react-router-dom";
+import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import ProtectedRoute from "./ProtectedRoute";
 
+
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import AdminLayout from "../components/admin/AdminLayout";
-import Manage Users from "../pages/admin/ManageUsers"
+import ManageUsers from "../pages/admin/ManageUsers";
+import ManageVendors from "../pages/admin/ManageVendors";
 
 const Home = () => (
   <div className="p-10 text-3xl font-bold">
@@ -15,6 +17,15 @@ const Home = () => (
 
 const Dashboard = ({ role }) => (
   <div className="p-10 text-3xl font-bold">{role} Dashboard</div>
+);
+
+const NotFound = () => (
+  <main className="p-10 text-center">
+    <h1 className="text-3xl font-bold">Page not found</h1>
+    <Link to="/" className="mt-4 inline-block text-indigo-600 hover:underline">
+      Return home
+    </Link>
+  </main>
 );
 
 const AppRoutes = () => {
@@ -27,15 +38,14 @@ const AppRoutes = () => {
         <Route path="/admin" element={<AdminLayout />}>
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="users" element={<ManageUsers />} />
+          <Route path="vendors" element={<ManageVendors />} />
         </Route>
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={["vendor"]} />}>
         <Route path="/vendor/dashboard" element={<Dashboard role="Vendor" />} />
       </Route>
-
-      <Route element={<ProtectedRoute allowedRoles={["customer"]} />}>
-       </Route>
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAllUsers } from "../../services/adminService";
+import { getAllUsers, updateUserStatus, deleteUser } from "../../services/adminService";
 
 const ManageUsers = () => {
     const [users, setUsers] = useState([]);
@@ -8,6 +8,7 @@ const ManageUsers = () => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+
         const fetchUsers = async () => {
             try {
                 const data = await getAllUsers();
@@ -35,6 +36,33 @@ const ManageUsers = () => {
     if (loading) {
         return <p>Loading users...</p>;
     }
+
+    const handleStatusChange = async (id, status) => {
+        try {
+            await updateUserStatus(id, status);
+                setUsers((prevUsers) => prevUsers.map((user) => user.id === id ? {...user, status } : user));
+
+                alert("user status updated successfully");
+         } catch (error) {
+                alert(error.response?.data?.message || "Update failed");
+            }
+        };
+
+        const handleDelete = async (id) => {
+            const confirmed = window.confirm("Are you sure you want to delete this user?");
+
+            if(!confirmed) return;
+
+            try {
+                await deleteUser(id);
+                setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id));
+
+                alert("User deleted successfully");
+            } catch(error) {
+                alert(error.response?.data?.message || "Delete Failed")
+            }
+        };
+
 
     return (
         <div>
@@ -70,6 +98,7 @@ const ManageUsers = () => {
                             <th className="p-4">Phone</th>
                             <th className="p-4">Role</th>
                             <th className="p-4">Status</th>
+                            <th className="p-4">Actions</th>
                         </tr>
                     </thead>
 
@@ -80,13 +109,29 @@ const ManageUsers = () => {
                                 <td className="p-4">{user.email}</td>
                                 <td className="p-4">{user.phone || "-"}</td>
                                 <td className="p-4 capitalize">{user.role}</td>
-                                <td className="p-4 capitalize">{user.status}</td>
+                                <td className="p-4">
+                                    <select value={user.status}
+                                    onChange={(e) => handleStatusChange(user.id, e.target.value)}
+                                    className="rounded border p-2"
+                                    disabled={user.role === "admin"}>
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="blocked">Blocked</option>
+                                    </select>
+                                    </td>
+
+                                    <td className="p-4">
+                                        {user.role !== "admin" && (
+                                            <button onClick={() => handleDelete(user.id)}
+                                            className="rounded bg-red-600 px-3 py-2 text-white hover:bg-red-700">Delete</button>
+                                        )}
+                                    </td>
                             </tr>
                         ))}
 
                         {filteredUsers.length === 0 && (
                             <tr>
-                                <td colSpan="5" className="p-4 text-center">
+                                <td colSpan="6" className="p-4 text-center">
                                     No users found.
                                 </td>
                             </tr>

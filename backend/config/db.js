@@ -12,7 +12,6 @@ const pool = mysql.createPool({
 
     ssl: false,
     enableKeepAlive: true,
-    enableKeepAliveInitialDelay: 0,
     allowPublicKeyRetrieval: true
 });
 

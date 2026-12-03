@@ -1,13 +1,9 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Users, Store, Package, Tags, ShoppingCart, }  from "lucide-react";
+import { LayoutDashboard, Users } from "lucide-react";
 
 const menuItems = [
   { name: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
   { name: "Users", path: "/admin/users", icon: Users },
-  { name: "Vendors", path: "/admin/vendors", icon: Store },
-  { name: "Products", path: "/admin/products", icon: Package },
-  { name: "Categories", path: "/admin/categories", icon: Tags },
-  { name: "Orders", path: "/admin/orders", icon: ShoppingCart },
 ];
 
 const AdminSidebar = () => {

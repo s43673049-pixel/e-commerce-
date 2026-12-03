@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ShoppingBag } from "lucide-react";
 
 import InputField from "../../components/InputField";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import { loginUser } from "../../services/authService";
 
 const Login = () => {

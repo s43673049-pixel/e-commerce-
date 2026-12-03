@@ -1,5 +1,4 @@
-import jwt from "jsonwebtoken";
-import { pool } from "../config/db.js";
+const jwt = require("jsonwebtoken");
 
 const protect = (req, res, next) => {
     try {

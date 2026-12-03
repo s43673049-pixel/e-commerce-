@@ -77,7 +77,10 @@ exports.login = async (req, res) => {
                 message: "Email and password are required"
             });
     }
-    const [users] = await db.query( "SELECT * FROM users WHERE email = ?", [email]);
+    const [users] = await db.query(
+        "SELECT id, name, email, password_hash, role, status FROM users WHERE email = ?",
+        [email]
+    );
 
     if(users.length === 0) {
         return res.status(401).json({
@@ -93,7 +96,7 @@ exports.login = async (req, res) => {
         });
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password, user.password_hash);
 
     if(!isMatch) {
         return res.status(401).json({
