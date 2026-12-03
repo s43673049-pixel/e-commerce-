@@ -4,6 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 const InputField = ({
   label,
   type = "text",
+  name,
   value,
   onChange,
   placeholder,

@@ -4,6 +4,8 @@ require("dotenv/config");
 
 const db = require("./config/db.js");
 const authRoutes = require("./routes/authRoutes.js");
+const adminRoutes = require("./routes/adminRoutes.js")
+
 const app =express();
 
 app.use(cors({ origin: "http://localhost:5173" , credentials: true }));
@@ -12,6 +14,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static("uploads"));
 app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
 
 
 app.get("/", (req, res) => {

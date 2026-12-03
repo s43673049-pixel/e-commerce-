@@ -5,7 +5,7 @@ const generateToken = require("../utils/generateToken.js");
 // registration
 exports.register = async (req, res) => {
     try {
-        const { name, email, password } =  req.body;
+        const { name, email, password, phone } =  req.body;
 
         if(!name || !email || !password) {
             return res.status(400).json({ 
@@ -28,8 +28,21 @@ exports.register = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 12);
-        const [result] = await db.query( `INSERT INTO users (name, email, password, phone, role) VALUES (?, ?, ?, ?, 'customer') `, [name, email, hashedPassword, phone || null]
-        );
+
+         const sql = `
+            INSERT INTO users
+            (name, email, password_hash, phone, role)
+            VALUES (?, ?, ?, ?, ?)
+        `;
+
+        const [result] = await db.execute(sql, [
+            name,
+            email,
+            hashedPassword,
+            phone || null,
+            "customer"
+        ]);
+
 
         const user = {
             id: result.insertId,
