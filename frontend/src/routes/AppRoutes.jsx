@@ -11,6 +11,9 @@ import ManageProducts from "../pages/admin/ManageProducts";
 import ManageCategories from "../pages/admin/ManageCategories";
 import ManageOrders from "../pages/admin/ManageOrders";
 
+import VendorDashboard from "../pages/vendor/VendorDashboard";
+import VendorLayout from "../components/vendor/VendorLayout";
+
 const Home = () => (
   <div className="p-10 text-3xl font-bold">
     Welcome to Multi-Vendor Marketplace
@@ -46,14 +49,18 @@ const AppRoutes = () => {
           <Route path="vendors" element={<ManageVendors />} />
           <Route path="products" element={<ManageProducts />} />
           <Route path="categories" element={<ManageCategories />} />
-           <Route path="orders" element={<ManageOrders />} />
-
+          <Route path="orders" element={<ManageOrders />} />
         </Route>
       </Route>
 
+      {/* Vendor */}
       <Route element={<ProtectedRoute allowedRoles={["vendor"]} />}>
-        <Route path="/vendor/dashboard" element={<Dashboard role="Vendor" />} />
+        <Route path="/vendor" element={<VendorLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<VendorDashboard />} />
+        </Route>
       </Route>
+
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
