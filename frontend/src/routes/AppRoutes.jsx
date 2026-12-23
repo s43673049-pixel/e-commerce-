@@ -1,13 +1,15 @@
-import { Link, Routes, Route } from "react-router-dom";
+import { Link, Navigate, Routes, Route } from "react-router-dom";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import ProtectedRoute from "./ProtectedRoute";
-
 
 import AdminDashboard from "../pages/admin/AdminDashboard";
 import AdminLayout from "../components/admin/AdminLayout";
 import ManageUsers from "../pages/admin/ManageUsers";
 import ManageVendors from "../pages/admin/ManageVendors";
+import ManageProducts from "../pages/admin/ManageProducts";
+import ManageCategories from "../pages/admin/ManageCategories";
+import ManageOrders from "../pages/admin/ManageOrders";
 
 const Home = () => (
   <div className="p-10 text-3xl font-bold">
@@ -34,11 +36,18 @@ const AppRoutes = () => {
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+
+      {/* admin */}
       <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
         <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="users" element={<ManageUsers />} />
           <Route path="vendors" element={<ManageVendors />} />
+          <Route path="products" element={<ManageProducts />} />
+          <Route path="categories" element={<ManageCategories />} />
+           <Route path="orders" element={<ManageOrders />} />
+
         </Route>
       </Route>
 

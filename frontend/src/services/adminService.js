@@ -30,3 +30,15 @@ export const updateVendorApproval = async (id, approval_status) => {
     const response = await api.patch(`/admin/vendors/${id}/approval`, { approval_status});
     return response.data;
 };
+
+// get all products
+export const getAllProducts = async () => {
+    const response = await api.get("/admin/products");
+    return response.data;
+};
+
+// update product status
+export const updateProductStatus = async (id, status) => {
+ const response = await api.patch(`/admin/products/${id}/status`, {status});
+ return response.data;
+}

@@ -9,6 +9,7 @@ const ManageVendors = () => {
   const [vendors, setVendors] = useState([]);
   const [loading, setLoading] = useState(true);
 
+ useEffect(() => { 
   const fetchVendors = async () => {
     try {
       const data = await getAllVendors();
@@ -19,6 +20,9 @@ const ManageVendors = () => {
       setLoading(false);
     }
   };
+
+  fetchVendors();
+}, []);
 
   const handleApproval = async (id, approval_status) => {
     try {
@@ -36,9 +40,7 @@ const ManageVendors = () => {
     }
   };
 
-  useEffect(() => {
-    void fetchVendors();
-  }, []);
+  
 
   if (loading) {
     return <p>Loading vendors...</p>;
