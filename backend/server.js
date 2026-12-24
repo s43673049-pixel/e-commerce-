@@ -4,7 +4,8 @@ require("dotenv").config();
 
 const db = require("./config/db.js");
 const authRoutes = require("./routes/authRoutes.js");
-const adminRoutes = require("./routes/adminRoutes.js")
+const adminRoutes = require("./routes/adminRoutes.js");
+const vendorRoutes = require("./routes/vendorRoutes.js")
 
 const app =express();
 
@@ -18,6 +19,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static("uploads"));
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/vendor", vendorRoutes);
 
 
 app.get("/", (req, res) => {
