@@ -13,7 +13,8 @@ import ManageOrders from "../pages/admin/ManageOrders";
 
 import VendorDashboard from "../pages/vendor/VendorDashboard";
 import VendorLayout from "../components/vendor/VendorLayout";
-import MyShop from "../pages/vendor/MyShop"
+import MyShop from "../pages/vendor/MyShop";
+import MyProducts from "../pages/vendor/MyProducts";
 
 const Home = () => (
   <div className="p-10 text-3xl font-bold">
@@ -60,6 +61,7 @@ const AppRoutes = () => {
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<VendorDashboard />} />
           <Route path="shop" element={<MyShop />} />
+          <Route path="products" element={<MyProducts />} />
 
         </Route>
       </Route>
